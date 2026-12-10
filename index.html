@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영진전문대학교</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; color: #222; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  header { background: #0b3d91; color: #fff; position: sticky; top: 0; z-index: 10; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+  .logo { font-size: 22px; font-weight: 700; }
+  nav ul { display: flex; list-style: none; gap: 24px; }
+  nav a:hover { text-decoration: underline; }
+  .hero { background: linear-gradient(135deg, #0b3d91, #1e6fd9); color: #fff; padding: 110px 0; text-align: center; }
+  .hero h1 { font-size: 42px; margin-bottom: 16px; }
+  .hero p { font-size: 18px; opacity: .92; margin-bottom: 30px; }
+  .btn { display: inline-block; background: #fff; color: #0b3d91; padding: 12px 28px; border-radius: 6px; font-weight: 700; }
+  section { padding: 70px 0; }
+  section:nth-of-type(even) { background: #f4f7fb; }
+  h2 { font-size: 28px; text-align: center; margin-bottom: 40px; color: #0b3d91; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+  .card { background: #fff; border-radius: 10px; padding: 28px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .card h3 { margin-bottom: 10px; color: #0b3d91; }
+  .notice li { list-style: none; border-bottom: 1px solid #e3e8f0; padding: 14px 0; display: flex; justify-content: space-between; }
+  .notice ul { background: #fff; border-radius: 10px; padding: 10px 24px; }
+  .notice span.date { color: #888; font-size: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; text-align: center; }
+  .stats div strong { display: block; font-size: 34px; color: #1e6fd9; }
+  footer { background: #1d2430; color: #c7cdd8; padding: 40px 0; font-size: 14px; }
+  footer p + p { margin-top: 6px; }
+  @media (max-width: 720px) {
+    nav { display: none; }
+    .hero h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <a href="#" class="logo">영진전문대학교</a>
+    <nav>
+      <ul>
+        <li><a href="#about">학교소개</a></li>
+        <li><a href="#departments">학과안내</a></li>
+        <li><a href="#admission">입학안내</a></li>
+        <li><a href="#notice">공지사항</a></li>
+        <li><a href="#contact">오시는 길</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>미래를 준비하는 실무 중심 대학</h1>
+    <p>영진전문대학교에 오신 것을 환영합니다.</p>
+    <a href="#admission" class="btn">입학 상담 신청</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>학교소개</h2>
+    <div class="grid">
+      <div class="card"><h3>건학 이념</h3><p>실무 능력과 인성을 갖춘 전문 인재를 양성합니다.</p></div>
+      <div class="card"><h3>교육 목표</h3><p>현장 중심 교육과정으로 취업과 창업을 지원합니다.</p></div>
+      <div class="card"><h3>산학 협력</h3><p>기업과 연계한 프로젝트·현장실습을 운영합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="departments">
+  <div class="wrap">
+    <h2>학과안내</h2>
+    <div class="grid">
+      <div class="card"><h3>IT·공학 계열</h3><p>컴퓨터, 전기·전자, 기계 등 기술 중심 학과</p></div>
+      <div class="card"><h3>보건·복지 계열</h3><p>간호, 물리치료, 사회복지 등 보건 분야 학과</p></div>
+      <div class="card"><h3>디자인·문화 계열</h3><p>시각디자인, 콘텐츠 제작 등 창의 분야 학과</p></div>
+      <div class="card"><h3>경영·서비스 계열</h3><p>경영, 호텔·관광, 유통 등 서비스 분야 학과</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="admission">
+  <div class="wrap">
+    <h2>입학안내</h2>
+    <div class="grid">
+      <div class="card"><h3>수시모집</h3><p>학생부교과·학생부종합·실기 전형 (일정은 공지 참고)</p></div>
+      <div class="card"><h3>정시모집</h3><p>수능 성적 기준 전형 (일정은 공지 참고)</p></div>
+      <div class="card"><h3>입학 상담</h3><p>전화 또는 온라인으로 입학 상담을 받으실 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="notice">
+  <div class="wrap">
+    <h2>공지사항</h2>
+    <ul class="notice">
+      <li><span>2027학년도 수시모집 요강 안내</span><span class="date">2026-09-01</span></li>
+      <li><span>겨울방학 학사 일정 안내</span><span class="date">2026-12-01</span></li>
+      <li><span>캠퍼스 시설 이용 안내</span><span class="date">2026-11-15</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>학교 현황</h2>
+    <div class="stats">
+      <div><strong>00+</strong>학과 수</div>
+      <div><strong>0,000+</strong>재학생 수</div>
+      <div><strong>00%</strong>취업률</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <p>영진전문대학교 · 대구광역시 (주소는 공식 홈페이지에서 확인)</p>
+    <p>대표전화: 000-000-0000 · 입학처: 000-000-0000</p>
+    <p>© 영진전문대학교. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
