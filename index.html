@@ -173,6 +173,9 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 function koError(err) {
   const m = (err && err.message) || '';
+  const c = (err && (err.code || err.error_code)) || '';
+  if (c === 'email_address_invalid' || /email address .* is invalid/i.test(m)) return '사용할 수 없는 이메일 주소입니다. 다른 이메일로 시도해 주세요.';
+  if (c === 'over_email_send_rate_limit' || /rate limit/i.test(m)) return '인증 메일 발송 한도를 초과했습니다. 잠시 후 다시 시도해 주세요.';
   if (/invalid login credentials/i.test(m)) return '이메일 또는 비밀번호가 올바르지 않습니다.';
   if (/already registered/i.test(m)) return '이미 가입된 이메일입니다.';
   if (/email not confirmed/i.test(m)) return '이메일 인증이 필요합니다. 메일함을 확인해 주세요.';
@@ -186,9 +189,16 @@ const Auth = {
     return data.session ? data.session.user : null;
   },
   async signUp(email, password) {
-    const { data, error } = await sb.auth.signUp({ email, password });
+    const { data, error } = await sb.auth.signUp({
+      email, password,
+      options: { emailRedirectTo: location.origin + location.pathname }
+    });
     if (error) throw new Error(koError(error));
-    if (!data.session) throw new Error('가입 완료! 이메일 인증 후 로그인해 주세요.');
+    // 이미 가입된 이메일이면 Supabase는 identities를 빈 배열로 돌려줌
+    if (data.user && data.user.identities && data.user.identities.length === 0)
+      throw new Error('이미 가입된 이메일입니다.');
+    // 이메일 인증이 켜져 있으면 session이 없음 -> 인증 메일 안내
+    if (!data.session) return { pending: true, email };
     return data.user;
   },
   async signIn(email, password) {
@@ -215,6 +225,7 @@ function setMode(m) {
   document.getElementById('authSwitch').textContent = isLogin ? '회원가입' : '로그인';
   document.getElementById('authPassword').autocomplete = isLogin ? 'current-password' : 'new-password';
   msg.textContent = '';
+  msg.style.color = '';
 }
 
 function openModal(m) { setMode(m); form.reset(); modal.classList.add('open'); }
@@ -235,10 +246,16 @@ document.getElementById('authSwitch').addEventListener('click', () => setMode(mo
 form.addEventListener('submit', async e => {
   e.preventDefault();
   msg.textContent = '';
+  msg.style.color = '';
   const email = document.getElementById('authEmail').value.trim();
   const password = document.getElementById('authPassword').value;
   try {
     const user = mode === 'login' ? await Auth.signIn(email, password) : await Auth.signUp(email, password);
+    if (user && user.pending) {
+      msg.style.color = '#0a7a3d';
+      msg.textContent = user.email + ' 로 인증 메일을 보냈습니다. 메일의 링크를 누른 뒤 로그인해 주세요.';
+      return;
+    }
     renderAuth(user);
     closeModal();
   } catch (err) {
