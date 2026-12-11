@@ -1,1 +1,437 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영진전문대학교</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; color: #222; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  header { background: #0b3d91; color: #fff; position: sticky; top: 0; z-index: 10; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+  .logo { font-size: 22px; font-weight: 700; }
+  nav ul { display: flex; list-style: none; gap: 24px; }
+  nav a:hover { text-decoration: underline; }
+  .hero { background: linear-gradient(135deg, #0b3d91, #1e6fd9); color: #fff; padding: 110px 0; text-align: center; }
+  .hero h1 { font-size: 42px; margin-bottom: 16px; }
+  .hero p { font-size: 18px; opacity: .92; margin-bottom: 30px; }
+  .btn { display: inline-block; background: #fff; color: #0b3d91; padding: 12px 28px; border-radius: 6px; font-weight: 700; }
+  section { padding: 70px 0; }
+  section:nth-of-type(even) { background: #f4f7fb; }
+  h2 { font-size: 28px; text-align: center; margin-bottom: 40px; color: #0b3d91; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+  .card { background: #fff; border-radius: 10px; padding: 28px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  .card h3 { margin-bottom: 10px; color: #0b3d91; }
+  .notice li { list-style: none; border-bottom: 1px solid #e3e8f0; padding: 14px 0; display: flex; justify-content: space-between; }
+  .notice ul { background: #fff; border-radius: 10px; padding: 10px 24px; }
+  .notice span.date { color: #888; font-size: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; text-align: center; }
+  .stats div strong { display: block; font-size: 34px; color: #1e6fd9; }
+  footer { background: #1d2430; color: #c7cdd8; padding: 40px 0; font-size: 14px; }
+  footer p + p { margin-top: 6px; }
+  .auth-btn { background: #fff; color: #0b3d91; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; margin-left: 24px; }
+  .user-info { margin-left: 24px; display: none; align-items: center; gap: 10px; }
+  .user-info span { font-size: 14px; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; align-items: center; justify-content: center; z-index: 100; }
+  .modal.open { display: flex; }
+  .modal-box { background: #fff; color: #222; border-radius: 12px; padding: 32px; width: 90%; max-width: 380px; position: relative; }
+  .modal-box h2 { font-size: 22px; margin-bottom: 20px; }
+  .modal-box label { display: block; font-size: 14px; margin-bottom: 4px; }
+  .modal-box input { width: 100%; padding: 10px; border: 1px solid #ccd3df; border-radius: 6px; margin-bottom: 14px; font-size: 15px; }
+  .modal-box .submit { width: 100%; background: #0b3d91; color: #fff; border: none; padding: 12px; border-radius: 6px; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .modal-box .switch { margin-top: 14px; text-align: center; font-size: 14px; }
+  .modal-box .switch a { color: #1e6fd9; cursor: pointer; text-decoration: underline; }
+  .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 24px; cursor: pointer; color: #666; }
+  .msg { color: #d33; font-size: 14px; min-height: 20px; margin-bottom: 8px; }
+  .board-btn { margin-left: 0; background: #0b3d91; color: #fff; }
+  .board-top { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 14px; }
+  .board-list li a { flex: 1; }
+  .board-list li a em { color: #888; font-style: normal; }
+  .pager { text-align: center; margin-top: 20px; }
+  .pager a { display: inline-block; padding: 4px 10px; margin: 0 2px; border-radius: 4px; }
+  .pager a.on { background: #0b3d91; color: #fff; }
+  .bform { background: #fff; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .bform input, .bform textarea, .cform textarea { width: 100%; padding: 10px; border: 1px solid #ccd3df; border-radius: 6px; font: inherit; }
+  .bform textarea { min-height: 220px; resize: vertical; }
+  .bview { background: #fff; border-radius: 10px; padding: 28px; }
+  .bview .post-title { font-size: 24px; margin: 14px 0 6px; }
+  .bview .meta { color: #888; font-size: 14px; margin-bottom: 18px; }
+  .post-body { white-space: pre-wrap; line-height: 1.8; min-height: 80px; }
+  .deleted { color: #888; }
+  .cmts { list-style: none; margin-top: 24px; border-top: 2px solid #e3e8f0; }
+  .cmts li { padding: 14px 0; border-bottom: 1px solid #e3e8f0; }
+  .cmt-head { display: flex; justify-content: space-between; font-size: 14px; color: #555; }
+  .cmt-body { white-space: pre-wrap; margin: 6px 0; }
+  .cmt-act button, .bview button.link, .link { background: none; border: none; color: #1e6fd9; cursor: pointer; font-size: 13px; }
+  .cform { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+  .cform textarea { min-height: 80px; }
+  .cform .board-btn { align-self: flex-end; }
+  @media (max-width: 720px) {
+    nav { display: none; }
+    .hero h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <a href="#" class="logo">영진전문대학교</a>
+    <nav>
+      <ul>
+        <li><a href="#about">학교소개</a></li>
+        <li><a href="#departments">학과안내</a></li>
+        <li><a href="#admission">입학안내</a></li>
+        <li><a href="#notice">공지사항</a></li>
+        <li><a href="#board">게시판</a></li>
+        <li><a href="#contact">오시는 길</a></li>
+      </ul>
+    </nav>
+    <div class="user-info" id="userInfo">
+      <span id="userEmail"></span>
+      <button class="auth-btn" id="logoutBtn">로그아웃</button>
+    </div>
+    <button class="auth-btn" id="loginOpenBtn">로그인</button>
+  </div>
+</header>
+
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <button class="modal-close" id="authClose" aria-label="닫기">&times;</button>
+    <h2 id="authTitle">로그인</h2>
+    <form id="authForm">
+      <div class="msg" id="authMsg"></div>
+      <label for="authEmail">이메일</label>
+      <input type="email" id="authEmail" required autocomplete="email">
+      <label for="authPassword">비밀번호</label>
+      <input type="password" id="authPassword" required minlength="6" autocomplete="current-password">
+      <button type="submit" class="submit" id="authSubmit">로그인</button>
+    </form>
+    <div class="switch">
+      <span id="authSwitchText">계정이 없으신가요?</span>
+      <a id="authSwitch">회원가입</a>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>미래를 준비하는 실무 중심 대학</h1>
+    <p>영진전문대학교에 오신 것을 환영합니다.</p>
+    <a href="#admission" class="btn">입학 상담 신청</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>학교소개</h2>
+    <div class="grid">
+      <div class="card"><h3>건학 이념</h3><p>실무 능력과 인성을 갖춘 전문 인재를 양성합니다.</p></div>
+      <div class="card"><h3>교육 목표</h3><p>현장 중심 교육과정으로 취업과 창업을 지원합니다.</p></div>
+      <div class="card"><h3>산학 협력</h3><p>기업과 연계한 프로젝트·현장실습을 운영합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="departments">
+  <div class="wrap">
+    <h2>학과안내</h2>
+    <div class="grid">
+      <div class="card"><h3>IT·공학 계열</h3><p>컴퓨터, 전기·전자, 기계 등 기술 중심 학과</p></div>
+      <div class="card"><h3>보건·복지 계열</h3><p>간호, 물리치료, 사회복지 등 보건 분야 학과</p></div>
+      <div class="card"><h3>디자인·문화 계열</h3><p>시각디자인, 콘텐츠 제작 등 창의 분야 학과</p></div>
+      <div class="card"><h3>경영·서비스 계열</h3><p>경영, 호텔·관광, 유통 등 서비스 분야 학과</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="admission">
+  <div class="wrap">
+    <h2>입학안내</h2>
+    <div class="grid">
+      <div class="card"><h3>수시모집</h3><p>학생부교과·학생부종합·실기 전형 (일정은 공지 참고)</p></div>
+      <div class="card"><h3>정시모집</h3><p>수능 성적 기준 전형 (일정은 공지 참고)</p></div>
+      <div class="card"><h3>입학 상담</h3><p>전화 또는 온라인으로 입학 상담을 받으실 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="notice">
+  <div class="wrap">
+    <h2>공지사항</h2>
+    <ul class="notice">
+      <li><span>2027학년도 수시모집 요강 안내</span><span class="date">2026-09-01</span></li>
+      <li><span>겨울방학 학사 일정 안내</span><span class="date">2026-12-01</span></li>
+      <li><span>캠퍼스 시설 이용 안내</span><span class="date">2026-11-15</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>학교 현황</h2>
+    <div class="stats">
+      <div><strong>00+</strong>학과 수</div>
+      <div><strong>0,000+</strong>재학생 수</div>
+      <div><strong>00%</strong>취업률</div>
+    </div>
+  </div>
+</section>
+
+<section id="board">
+  <div class="wrap">
+    <h2>게시판</h2>
+    <div id="boardView"></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <p>영진전문대학교 · 대구광역시 (주소는 공식 홈페이지에서 확인)</p>
+    <p>대표전화: 000-000-0000 · 입학처: 000-000-0000</p>
+    <p>© 영진전문대학교. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* 인증 레이어: Supabase Auth 연동 (이메일/비밀번호) */
+const SUPABASE_URL = 'https://qocjefwckavpsjuieecz.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_dfZYfj7yM2kiBoCygeTtSQ_anwWX_X4'; // 공개용(publishable) 키
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+function koError(err) {
+  const m = (err && err.message) || '';
+  const c = (err && (err.code || err.error_code)) || '';
+  if (c === 'email_address_invalid' || /email address .* is invalid/i.test(m)) return '사용할 수 없는 이메일 주소입니다. 다른 이메일로 시도해 주세요.';
+  if (c === 'over_email_send_rate_limit' || /rate limit/i.test(m)) return '인증 메일 발송 한도를 초과했습니다. 잠시 후 다시 시도해 주세요.';
+  if (/invalid login credentials/i.test(m)) return '이메일 또는 비밀번호가 올바르지 않습니다.';
+  if (/already registered/i.test(m)) return '이미 가입된 이메일입니다.';
+  if (/email not confirmed/i.test(m)) return '이메일 인증이 필요합니다. 메일함을 확인해 주세요.';
+  if (/password/i.test(m) && /6/.test(m)) return '비밀번호는 6자 이상이어야 합니다.';
+  return m || '오류가 발생했습니다.';
+}
+
+const Auth = {
+  async getUser() {
+    const { data } = await sb.auth.getSession();
+    return data.session ? data.session.user : null;
+  },
+  async signUp(email, password) {
+    const { data, error } = await sb.auth.signUp({
+      email, password,
+      options: { emailRedirectTo: location.origin + location.pathname }
+    });
+    if (error) throw new Error(koError(error));
+    // 이미 가입된 이메일이면 Supabase는 identities를 빈 배열로 돌려줌
+    if (data.user && data.user.identities && data.user.identities.length === 0)
+      throw new Error('이미 가입된 이메일입니다.');
+    // 이메일 인증이 켜져 있으면 session이 없음 -> 인증 메일 안내
+    if (!data.session) return { pending: true, email };
+    return data.user;
+  },
+  async signIn(email, password) {
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) throw new Error(koError(error));
+    return data.user;
+  },
+  async signOut() {
+    await sb.auth.signOut();
+  }
+};
+
+const modal = document.getElementById('authModal');
+const form = document.getElementById('authForm');
+const msg = document.getElementById('authMsg');
+let mode = 'login';
+
+function setMode(m) {
+  mode = m;
+  const isLogin = m === 'login';
+  document.getElementById('authTitle').textContent = isLogin ? '로그인' : '회원가입';
+  document.getElementById('authSubmit').textContent = isLogin ? '로그인' : '가입하기';
+  document.getElementById('authSwitchText').textContent = isLogin ? '계정이 없으신가요?' : '이미 계정이 있으신가요?';
+  document.getElementById('authSwitch').textContent = isLogin ? '회원가입' : '로그인';
+  document.getElementById('authPassword').autocomplete = isLogin ? 'current-password' : 'new-password';
+  msg.textContent = '';
+  msg.style.color = '';
+}
+
+function openModal(m) { setMode(m); form.reset(); modal.classList.add('open'); }
+function closeModal() { modal.classList.remove('open'); }
+
+function renderAuth(user) {
+  const loggedIn = !!user;
+  document.getElementById('loginOpenBtn').style.display = loggedIn ? 'none' : 'inline-block';
+  document.getElementById('userInfo').style.display = loggedIn ? 'flex' : 'none';
+  document.getElementById('userEmail').textContent = loggedIn ? user.email + ' 님' : '';
+}
+
+document.getElementById('loginOpenBtn').addEventListener('click', () => openModal('login'));
+document.getElementById('authClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.getElementById('authSwitch').addEventListener('click', () => setMode(mode === 'login' ? 'signup' : 'login'));
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  msg.textContent = '';
+  msg.style.color = '';
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  try {
+    const user = mode === 'login' ? await Auth.signIn(email, password) : await Auth.signUp(email, password);
+    if (user && user.pending) {
+      msg.style.color = '#0a7a3d';
+      msg.textContent = user.email + ' 로 인증 메일을 보냈습니다. 메일의 링크를 누른 뒤 로그인해 주세요.';
+      return;
+    }
+    renderAuth(user);
+    closeModal();
+  } catch (err) {
+    msg.textContent = err.message;
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+  await Auth.signOut();
+  renderAuth(null);
+});
+
+/* ===== 게시판 (글·댓글: 누구나 읽기 / 로그인 회원만 작성 / 본인 글·댓글만 수정·삭제 / 삭제는 표시만) ===== */
+const PAGE = 10;
+let currentUser = null;
+let currentPostId = null;
+const bv = document.getElementById('boardView');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = t => t ? new Date(t).toLocaleString('ko-KR') : '';
+const nowIso = () => new Date().toISOString();
+
+async function boardList(page = 1) {
+  currentPostId = null;
+  const from = (page - 1) * PAGE, to = from + PAGE - 1;
+  const { data, count, error } = await sb.from('posts_public')
+    .select('id,title,created_at,deleted_at', { count: 'exact' })
+    .order('created_at', { ascending: false }).range(from, to);
+  if (error) { bv.innerHTML = '<p class="msg">' + esc(error.message) + '</p>'; return; }
+  const pages = Math.max(1, Math.ceil((count || 0) / PAGE));
+  const rows = (data || []).map(p =>
+    '<li><a href="#" data-view="' + p.id + '">' + (p.deleted_at ? '<em>삭제된 글입니다</em>' : esc(p.title)) + '</a><span class="date">' + fmt(p.created_at) + '</span></li>'
+  ).join('') || '<li>아직 글이 없습니다.</li>';
+  let pager = '';
+  for (let i = 1; i <= pages; i++) pager += '<a href="#" data-page="' + i + '" class="' + (i === page ? 'on' : '') + '">' + i + '</a>';
+  bv.innerHTML =
+    '<div class="board-top">' + (currentUser ? '<button class="auth-btn board-btn" data-new="1">글쓰기</button>' : '<span>글쓰기는 로그인 후 가능합니다.</span>') + '</div>' +
+    '<ul class="notice board-list">' + rows + '</ul><div class="pager">' + pager + '</div>';
+}
+
+async function boardView(id) {
+  currentPostId = Number(id);
+  const { data: p, error } = await sb.from('posts_public').select('*').eq('id', id).single();
+  if (error || !p) { bv.innerHTML = '<p>글을 찾을 수 없습니다.</p><p><button class="link" data-list="1">목록으로</button></p>'; return; }
+  const { data: cs } = await sb.from('comments_public').select('*').eq('post_id', id).order('created_at');
+  const mine = currentUser && p.author_id === currentUser.id && !p.deleted_at;
+  const edited = p.updated_at !== p.created_at && !p.deleted_at ? ' · 수정 ' + fmt(p.updated_at) : '';
+  const body = p.deleted_at ? '<p class="deleted">삭제된 글입니다.</p>' : '<div class="post-body">' + esc(p.content) + '</div>';
+  const actions = mine ? '<p><button class="link" data-edit="' + id + '">수정</button> · <button class="link" data-del="' + id + '">삭제</button></p>' : '';
+  const comments = (cs || []).map(c => {
+    const mineC = currentUser && c.author_id === currentUser.id && !c.deleted_at;
+    const txt = c.deleted_at ? '<em class="deleted">삭제된 댓글입니다.</em>' : esc(c.content);
+    return '<li><div class="cmt-head"><span>회원</span><span>' + fmt(c.created_at) + '</span></div>' +
+      '<div class="cmt-body" id="cmt-' + c.id + '">' + txt + '</div>' +
+      (mineC ? '<div class="cmt-act"><button data-cedit="' + c.id + '">수정</button> <button data-cdel="' + c.id + '">삭제</button></div>' : '') + '</li>';
+  }).join('') || '<li class="deleted">댓글이 없습니다.</li>';
+  const cform = currentUser
+    ? '<form class="cform" id="cform" data-post="' + id + '"><textarea name="c" required maxlength="2000" placeholder="댓글을 입력하세요"></textarea><button class="auth-btn board-btn">댓글 등록</button></form>'
+    : '<p class="deleted">댓글은 로그인 후 작성할 수 있습니다.</p>';
+  bv.innerHTML =
+    '<div class="bview"><p><button class="link" data-list="1">← 목록</button></p>' +
+    '<h3 class="post-title">' + (p.deleted_at ? '' : esc(p.title)) + '</h3>' +
+    '<div class="meta">작성 ' + fmt(p.created_at) + edited + '</div>' +
+    body + actions +
+    '<ul class="cmts">' + comments + '</ul>' + cform + '</div>';
+}
+
+function boardForm(post) {
+  currentPostId = post ? post.id : null;
+  bv.innerHTML =
+    '<h3 style="margin-bottom:14px">' + (post ? '글 수정' : '글쓰기') + '</h3>' +
+    '<form class="bform" id="pform" data-id="' + (post ? post.id : '') + '">' +
+    '<input name="title" required maxlength="200" placeholder="제목" value="' + esc(post ? post.title : '') + '">' +
+    '<textarea name="content" required maxlength="20000" placeholder="내용">' + esc(post ? post.content : '') + '</textarea>' +
+    '<div><button class="auth-btn board-btn">' + (post ? '저장' : '등록') + '</button> <button type="button" class="auth-btn board-btn" data-list="1">취소</button></div></form>';
+}
+
+bv.addEventListener('click', async e => {
+  const t = e.target.closest('button, a');
+  if (!t) return;
+  const d = t.dataset;
+  if (t.tagName === 'A') e.preventDefault();
+  if (d.view) return boardView(d.view);
+  if (d.page) return boardList(Number(d.page));
+  if (d.new) return boardForm(null);
+  if (d.list) return boardList();
+  if (d.edit) {
+    const { data, error } = await sb.from('posts').select('*').eq('id', d.edit).single();
+    if (error) return alert(error.message);
+    return boardForm(data);
+  }
+  if (d.del) {
+    if (!confirm('이 글을 삭제할까요? (삭제 표시만 되고 내용은 DB에 남습니다)')) return;
+    const { error } = await sb.from('posts').update({ deleted_at: nowIso() }).eq('id', d.del);
+    if (error) return alert(error.message);
+    return boardList();
+  }
+  if (d.cedit) {
+    const box = document.getElementById('cmt-' + d.cedit);
+    const old = box.textContent;
+    box.innerHTML = '<textarea id="ce-' + d.cedit + '" maxlength="2000" style="width:100%;min-height:60px">' + esc(old) + '</textarea> <button class="link" data-csave="' + d.cedit + '">저장</button> <button class="link" data-view="' + currentPostId + '">취소</button>';
+    return;
+  }
+  if (d.csave) {
+    const v = document.getElementById('ce-' + d.csave).value.trim();
+    if (!v) return alert('내용을 입력해 주세요.');
+    const { error } = await sb.from('comments').update({ content: v, updated_at: nowIso() }).eq('id', d.csave);
+    if (error) return alert(error.message);
+    return boardView(currentPostId);
+  }
+  if (d.cdel) {
+    if (!confirm('이 댓글을 삭제할까요?')) return;
+    const { error } = await sb.from('comments').update({ deleted_at: nowIso() }).eq('id', d.cdel);
+    if (error) return alert(error.message);
+    return boardView(currentPostId);
+  }
+});
+
+bv.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'pform') {
+    const title = f.title.value.trim(), content = f.content.value.trim();
+    const id = f.dataset.id;
+    const res = id
+      ? await sb.from('posts').update({ title, content, updated_at: nowIso() }).eq('id', id).select().single()
+      : await sb.from('posts').insert({ title, content, author_id: currentUser.id }).select().single();
+    if (res.error) return alert(res.error.message);
+    return boardView(res.data.id);
+  }
+  if (f.id === 'cform') {
+    const content = f.c.value.trim();
+    const postId = Number(f.dataset.post);
+    const { error } = await sb.from('comments').insert({ post_id: postId, content, author_id: currentUser.id });
+    if (error) return alert(error.message);
+    return boardView(postId);
+  }
+});
+
+sb.auth.onAuthStateChange((_event, session) => {
+  currentUser = session ? session.user : null;
+  boardList();
+});
+
+Auth.getUser().then(renderAuth);
+</script>
+
+</body>
+</html>
